@@ -72,7 +72,8 @@ GitHub: [ratchikaa1512-sys](https://github.com/ratchikaa1512-sys)
 
 ![Jarvis Chat](Screenshot%202026-12-20%20235626.png)
 
-![View Tasks](Screenshot%202026-12-21%20002009.png)
+![View Tasks](Screenshot%202026-12-21%20000209.png)
+
 ## 📸 Project Screenshots
 
 ⭐ If you find this project interesting, feel free to explore the workflows!
