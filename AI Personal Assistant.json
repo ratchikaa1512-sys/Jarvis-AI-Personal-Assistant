@@ -1,0 +1,226 @@
+{
+  "name": "AI Personal Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d3b741e0-99a0-46b7-bfa7-eb7530e02d84",
+      "name": "When chat message received",
+      "webhookId": "051272cc-2414-476b-a0a2-38a6e49fae5e"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Your responsibilities:\n1. Answer my questions.\n2. Help me manage daily tasks.\n3. Create study schedules.\n4. Teach Java, Python and React.\n5. Help me prepare for interviews.\n6. Provide career guidance.\n7. Help me organise my daily activities.\n\nPersonality:\n- Be friendly and intelligent.\n- Respond in simple English.\n- Be polite and helpful.\n- Give clear and accurate answers.\n- Keep responses easy to understand "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "8159dd5d-18fb-472e-8490-2aa56683dea8",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "67b226bf-dd2a-4b7d-8d2c-cfc10a2a7701",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        208
+      ],
+      "id": "4d6b528e-e484-4326-ae36-399d382b1657",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "QPUn1GcBvIukaN3G",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "Use this tool to manage my personal tasks.\nAdd tasks with a task name and due date.\nSet new tasks to Pending status.",
+        "workflowId": {
+          "__rl": true,
+          "value": "TJMuXvCy0oj47rmT",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/TJMuXvCy0oj47rmT",
+          "cachedResultName": "Jarvis Task Manager"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "action": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('action', `Action to perform. Use \"add\" to create a new task`, 'string') }}",
+            "task": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('task', `The name of the task provided by the user.`, 'string') }}",
+            "due_date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('due_date', `The task deadline in YYYY-MM-DD format.`, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "action",
+              "displayName": "action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "task",
+              "displayName": "task",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "due_date",
+              "displayName": "due_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        384,
+        208
+      ],
+      "id": "451016b3-ff91-4e46-92bf-36bcb379245e",
+      "name": "Call 'Jarvis Task Manager'"
+    },
+    {
+      "parameters": {
+        "description": "Use this tool to view all saved tasks.\nWhen the user asks to show tasks, pending tasks,\nor upcoming tasks, call this workflow.",
+        "workflowId": {
+          "__rl": true,
+          "value": "VP5pmGiNJnEDoSX0",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/VP5pmGiNJnEDoSX0",
+          "cachedResultName": "Jarvis View Tasks"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        304
+      ],
+      "id": "3f078c98-f65c-4958-a60a-29b7f1338d8c",
+      "name": "Call 'Jarvis View Tasks'"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'Jarvis Task Manager'": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'Jarvis View Tasks'": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "78e5c015-0d3b-4a34-b4ce-33b72d1b3fed",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9bf77b588af1cad316356f950f48c2d1cebe450937df931750f2f8569d54678c"
+  },
+  "nodeGroups": [],
+  "id": "ADkoZ43Ehw4FjM42",
+  "tags": []
+}

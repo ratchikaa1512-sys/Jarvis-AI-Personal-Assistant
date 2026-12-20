@@ -1,0 +1,68 @@
+{
+  "name": "Jarvis View Tasks",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8f31165c-a840-4f1d-8801-b214aaa30fe1",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "rZGY0FI1IMhvHbjL",
+          "mode": "list",
+          "cachedResultName": "Jarvis_Tasks",
+          "cachedResultUrl": "/projects/KZJR6e9AbJ84v95w/datatables/rZGY0FI1IMhvHbjL"
+        },
+        "filters": {
+          "conditions": []
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "9e34a46f-9e92-4440-a915-38ba8f9b610f",
+      "name": "Get row(s)"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Get row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e1d5c116-35cd-452d-be8a-f1010b47f26a",
+  "meta": {
+    "instanceId": "9bf77b588af1cad316356f950f48c2d1cebe450937df931750f2f8569d54678c"
+  },
+  "nodeGroups": [],
+  "id": "VP5pmGiNJnEDoSX0",
+  "tags": []
+}
