@@ -63,12 +63,22 @@ Jarvis-AI-Personal-Assistant/
 
 To develop an intelligent personal assistant that combines AI-powered conversations with workflow automation and task management.
 
-## 👩‍💻 Author
-
-**Ratchikaa S.**
-
 GitHub: [ratchikaa1512-sys](https://github.com/ratchikaa1512-sys)
+## 📸 Project Screenshots
 
+### Main AI Assistant Workflow
+![Main Workflow](Screenshots/main-workflow.png)
+
+### Task Manager
+![Task Manager](Screenshots/task-manager.png)
+
+### View Tasks
+![View Tasks](Screenshots/view-tasks.png)
+
+### Jarvis Chat
+![Jarvis Chat](Screenshots/jarvis-chat.png)
 ---
+
+## 📸 Project Screenshots
 
 ⭐ If you find this project interesting, feel free to explore the workflows!
