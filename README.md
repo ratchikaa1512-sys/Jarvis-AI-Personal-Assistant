@@ -66,19 +66,13 @@ To develop an intelligent personal assistant that combines AI-powered conversati
 GitHub: [ratchikaa1512-sys](https://github.com/ratchikaa1512-sys)
 ## 📸 Project Screenshots
 
-### Main AI Assistant Workflow
-![Main Workflow](Screenshots/main-workflow.png)
+![Main Workflow](Screenshot%202026-12-20%20235319.png)
 
-### Task Manager
-![Task Manager](Screenshots/task-manager.png)
+![Task Manager](Screenshot%202026-12-20%20235426.png)
 
-### View Tasks
-![View Tasks](Screenshots/view-tasks.png)
+![Jarvis Chat](Screenshot%202026-12-20%20235626.png)
 
-### Jarvis Chat
-![Jarvis Chat](Screenshots/jarvis-chat.png)
----
-
+![View Tasks](Screenshot%202026-12-21%20002009.png)
 ## 📸 Project Screenshots
 
 ⭐ If you find this project interesting, feel free to explore the workflows!
